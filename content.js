@@ -456,7 +456,9 @@
           <button id="switchViewBtn" class="sf-btn orange"></button>
           <button id="copyRecordIdBtn" class="sf-btn gray" style="margin-left:6px; display:none;">📋 Copy ID</button>
 <span id="copyMsg" style="display:none; margin-left:6px; font-size:12px; color:green;">✅ Copied!</span>
-    
+    <button id="copyObjectApiNameBtn" class="sf-btn indigo" style="display:none;">
+  📋 Copy Object API Name
+</button>
     <button id="devConsoleBtn" class="sf-btn green" title="Open Developer Console" aria-label="Open Developer Console">💻 Dev Console</button>
     <button id="objectManagerBtn" class="sf-btn purple" style="display:none;">🛠️ Edit Object</button>
     
@@ -637,6 +639,7 @@
     const copyMsg = shadow.getElementById("copyMsg");
     const switchContainer = shadow.getElementById("switchViewContainer");
     const objectManagerBtn = shadow.getElementById("objectManagerBtn");
+    const copyObjectApiNameBtn = shadow.getElementById("copyObjectApiNameBtn");
     const showApiNameBtn = shadow.getElementById("showAPINameBtn");
     const generateSOQLBtn = shadow.getElementById("generateSOQL");
     showApiNameBtn.addEventListener("click", toggleApiMode);
@@ -811,6 +814,19 @@
         const objectApiName = lightningMatch[1];
         const recordId = lightningMatch[2];
 
+
+        // Copy Object API Name
+copyObjectApiNameBtn.style.display = "inline-block";
+
+copyObjectApiNameBtn.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(objectApiName);
+    showToast("✅ Object API Name copied: " + objectApiName, "success");
+  } catch (err) {
+    showToast("⚠️ Failed to copy Object API Name", "error");
+  }
+};
+
         // Lightning ↔ Classic
         switchBtn.textContent = "🏛️ Open in Classic";
         switchContainer.style.display = "block";
@@ -865,6 +881,7 @@
         switchContainer.style.display = "none";
         copyBtn.style.display = "none";
         objectManagerBtn.style.display = "none";
+        copyObjectApiNameBtn.style.display = "none";
       }
     }
 
